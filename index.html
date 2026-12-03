@@ -261,6 +261,7 @@ const APPS=[
   ["ct","☢️","CT-Schule","Röntgentechnik und Computertomographie verstehen."],
   ["eauto","🔋","Elektroauto-Schule","Akku, E-Motor, Laden, Reichweite und Kosten."],
   ["erfinder","💡","Erfinder-Schule","Erfindungen, die die Welt verändert haben."],
+  ["erfolg","🏁","Erfolgs-Schule","Michael Schumacher und erfolgreiche Menschen – mit Zeitstrahl und Quiz."],
   ["finanzen","💶","Finanz-Schule","Aktien, ETFs, Zinseszins und Sparpläne mit Rechnern."],
   ["fitness","🏋️","Fitness-Schule","Fitnessübungen richtig ausführen – Schritt für Schritt."],
   ["flug","✈️","Flug-Schule","Wie ein Flugzeug fliegt und gebaut wird."],
@@ -318,9 +319,10 @@ const APPS=[
   ["schnitt","✂️","Musik-Schnitt","Lieder kürzen und verlängern – im gleichen Format speichern."],
   ["film","🎬","Filmarchiv","Filme und Serien aller Dienste."],
   ["kanaele","▶️","YouTube-Kanäle","Deine Lieblingskanäle – suchen und direkt öffnen."],
-  ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."]]}
+  ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
+  ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["kernkraft","quanten","steuer","vorlesen","organizer","office","fitness","unternehmen","eauto","erfinder","reparatur"];
+const NEU=["erfolg","suno","kernkraft","quanten","steuer","vorlesen","organizer","office","fitness","unternehmen","eauto","erfinder","reparatur"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
