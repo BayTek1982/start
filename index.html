@@ -260,6 +260,7 @@ const APPS=[
   ["computer","💻","Computer-Schule","Wie ein Computer funktioniert – vom Prozessor bis zum Speicher."],
   ["ct","☢️","CT-Schule","Röntgentechnik und Computertomographie verstehen."],
   ["eauto","🔋","Elektroauto-Schule","Akku, E-Motor, Laden, Reichweite und Kosten."],
+  ["erdkunde","🌍","Erdkunde-Schule","Kontinente, Länder, Klima und unsere Erde – einfach erklärt."],
   ["erfinder","💡","Erfinder-Schule","Erfindungen, die die Welt verändert haben."],
   ["erfolg","🏁","Erfolgs-Schule","Michael Schumacher und erfolgreiche Menschen – mit Zeitstrahl und Quiz."],
   ["erstehilfe","🩹","Erste-Hilfe-Trainer","Kurze Lektionen, Quiz und Notfall-Knopf mit Taktgeber für die Herzdruckmassage."],
@@ -271,7 +272,9 @@ const APPS=[
   ["funk","📡","Funknetz-Schule","Wie Handynetz, WLAN und Funk funktionieren."],
   ["chronik","🏆","Fußball-Chronik","Sieger, Torschützenkönige und Turnierpläne."],
   ["geld","🪙","Geld-Schule","Wie Geld entstand – vom Tausch über Münzen bis Bitcoin."],
+  ["geographie","🗺️","Geografie-Schule","Karten, Erde, Klima und Landschaften mit kleinen Lern-Videos."],
   ["geraete","📲","Geräte-Schule","Smartphone, Tablet, Laptop & Co. verständlich erklärt."],
+  ["geschichte","🏺","Geschichte-Schule","Von der Steinzeit bis heute – Schritt für Schritt erklärt."],
   ["gta","🎮","GTA-Schule","Die Spielereihe Grand Theft Auto – alle Teile im Überblick."],
   ["guss","🔬","Gussfehler-Schule","Porosität, Gasblasen, Lunker und Kernbruch."],
   ["hausaufgaben","📚","Hausaufgaben-Coach","Rückfragen und gestufte Tipps statt fertiger Lösungen."],
@@ -335,7 +338,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno"];
+const NEU=["erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
