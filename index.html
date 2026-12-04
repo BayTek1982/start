@@ -280,6 +280,7 @@ const APPS=[
   ["hausaufgaben","📚","Hausaufgaben-Coach","Rückfragen und gestufte Tipps statt fertiger Lösungen."],
   ["kernkraft","🏭","Kernkraftwerk-Schule","Wie ein Kernkraftwerk Strom erzeugt – Reaktor, Turbine, Sicherheit."],
   ["ki","🤖","KI-Schule","Wie ein KI-Modell denkt und lernt."],
+  ["ki-vergleich","📊","KI-Vergleich","KI-Modelle vergleichen – Leistung, Tempo und Preis auf einen Blick."],
   ["kinder","🧒","Kinder-Charts","Geld, Firmen, Aktien und Sparen spielerisch lernen – mit Kompi."],
   ["koerper","🫀","Körper-Schule","Der menschliche Körper – Organe, Knochen, Muskeln."],
   ["blockchain","⛓️","Krypto-Schule","Blockchain, Wallets, Futures, Hebel und Steuern."],
@@ -338,7 +339,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno"];
+const NEU=["ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
