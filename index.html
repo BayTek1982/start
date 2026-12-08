@@ -306,6 +306,7 @@ const APPS=[
   ["einkauf","🛒","Einkauf","Einkaufsliste mit Angeboten der Märkte."],
   ["handy","📱","Handy-Dashboard","Alles Wichtige fürs Handy auf einen Blick."],
   ["kalender","🗓️","Kalender","Termine und Notizbuch."],
+  ["karte","🗺️","Live-Karte","Flugzeuge, Schiffe, Satelliten und Webcams live auf der Karte."],
   ["mogel","🔎","Mogel-Check","Mogelpackungen erkennen."],
   ["office","📝","Office","Text wie Word, Tabelle wie Excel, Notizen wie OneNote und Editor wie UltraEdit."],
   ["organizer","🗂️","Organizer","Dokumente, Excel, Notizen, E-Mail-Adressen und Webseiten an einem Ort."],
@@ -342,7 +343,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
