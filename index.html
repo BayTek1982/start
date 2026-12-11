@@ -323,7 +323,6 @@ const APPS=[
   ["haus","🏡","Unser Haus","Das Haus in 3D mit Rundgang."],
   ["energie","⚡","Haus & Energie","Zählerstände, Verbrauch und Nebenkosten."],
   ["fotos","🖼️","Fotoarchiv","Familienbilder und Videos nach Jahren sortiert."],
-  ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
   ["advent","🎄","Adventskalender","Jeden Tag ein neues Rätsel für die Familie."],
   ["oma","👵","Oma-Brücke","Ganz einfach für Oma und Opa: Fotos ansehen, Tabletten nicht vergessen, Hilfe rufen."],
   ["reste","🥫","Lebensmittel-Retter","Vorrat mit Haltbarkeit, rechtzeitige Warnung und Reste-Rezepte."]]},
@@ -337,6 +336,7 @@ const APPS=[
   ["fussball","⚽","Fußball-Live","Ergebnisse, Tabellen, Aufstellungen."],
   ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."]]},
  {g:"Medien & Kreativ",f:"--red",l:[
+  ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
   ["video","🎞️","Video-Schnitt","Videos kürzen und verlängern – im gleichen Format speichern."],
   ["schnitt","✂️","Musik-Schnitt","Lieder kürzen und verlängern – im gleichen Format speichern."],
   ["film","🎬","Filmarchiv","Filme und Serien aller Dienste."],
@@ -344,7 +344,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
