@@ -342,13 +342,14 @@ const APPS=[
  {g:"Medien & Kreativ",f:"--red",l:[
   ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
   ["video","🎞️","Video-Schnitt","Videos kürzen und verlängern – im gleichen Format speichern."],
+  ["beatstudio","🥁","Beat-Studio","Musik selbst bauen und Lieder mischen – Step-Sequencer, Mischpult und DJ."],
   ["schnitt","✂️","Musik-Schnitt","Lieder kürzen und verlängern – im gleichen Format speichern."],
   ["film","🎬","Filmarchiv","Filme und Serien aller Dienste."],
   ["kanaele","▶️","YouTube-Kanäle","Deine Lieblingskanäle – suchen und direkt öffnen."],
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
