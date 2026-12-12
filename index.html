@@ -294,6 +294,7 @@ const APPS=[
   ["reparatur","🔧","Reparatur-Schule","Reparieren statt wegwerfen – mit kurzen Erklärvideos."],
   ["almanac","📖","Sports Almanac","Alle großen Sieger aus 77 Jahren Sport – 1950 bis 2026."],
   ["sprache","🗣️","Sprach-Tandem","Deutsch für Arzt, Schule, Amt, Bewerbung, Einkaufen und Telefon."],
+  ["staaten","🏛️","Staats-Chronik","Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945."],
   ["steuerhelfer","📑","Steuer-Helfer","Die Steuererklärung Schritt für Schritt in einfacher Sprache."],
   ["unternehmen","🏢","Unternehmens-Schule","Wie BMW, Nvidia, Apple, Tesla & Co. entstanden sind."],
   ["weltraum","🪐","Weltraum-Schule","Sonnensystem, Sterne, Galaxien und Raumfahrt."],
@@ -347,7 +348,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
