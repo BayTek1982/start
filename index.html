@@ -295,6 +295,7 @@ const APPS=[
   ["almanac","📖","Sports Almanac","Alle großen Sieger aus 77 Jahren Sport – 1950 bis 2026."],
   ["sprache","🗣️","Sprach-Tandem","Deutsch für Arzt, Schule, Amt, Bewerbung, Einkaufen und Telefon."],
   ["staaten","🏛️","Staats-Chronik","Wer regierte wann? Staatsoberhäupter und Regierungschefs seit 1945."],
+  ["stadien","🏟️","Stadien-Atlas","117 Stadien der ersten Ligen in 6 Ländern – mit Steckbrief zu jedem Stadion."],
   ["steuerhelfer","📑","Steuer-Helfer","Die Steuererklärung Schritt für Schritt in einfacher Sprache."],
   ["unternehmen","🏢","Unternehmens-Schule","Wie BMW, Nvidia, Apple, Tesla & Co. entstanden sind."],
   ["weltraum","🪐","Weltraum-Schule","Sonnensystem, Sterne, Galaxien und Raumfahrt."],
@@ -337,6 +338,9 @@ const APPS=[
   ["flugsimulator","🛩️","Flugsimulator","Du bist der Pilot: Starten, Landen und Notfälle im Cockpit meistern."],
   ["zugsimulator","🚆","Zugsimulator","Du bist der Lokführer: Signale, Fahrplan und punktgenaues Halten auf vier Strecken."],
   ["bussimulator","🚌","Bus-Simulator","Stadtbus fahren in 3D: Linien, Haltestellen, Fahrschule und Übungen."],
+  ["schiffsimulator","🚢","Schiff-Simulator","Frachter und Schlepper in 3D durch den Hafen steuern – mit Ruder und Bugstrahlruder."],
+  ["baggersimulator","🚜","Bagger-Simulator","Mit dem 22-Tonnen-Kettenbagger Gräben ausheben und Kipper beladen."],
+  ["feuerwehrsimulator","🚒","Feuerwehr-Simulator","Mit Löschfahrzeug oder Drehleiter zum Brand fahren, löschen und retten."],
   ["fussball","⚽","Fußball-Live","Ergebnisse, Tabellen, Aufstellungen."],
   ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."]]},
  {g:"Medien & Kreativ",f:"--red",l:[
@@ -349,7 +353,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
