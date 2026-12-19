@@ -245,6 +245,7 @@ function setMeta(t){const m=document.getElementById("meta");if(m)m.textContent=t
 
 const APPS=[
  {g:"Börse & Trading",f:"--grn",l:[
+  ["signal","🎯","Signal-Kompass","Funding, Open Interest, Liquidationen und Momentum als Signal-Ring – mit SK-Setups und Papier-Depot."],
   ["scanner","₿","Coin-Scanner","Die besten Coins des Tages, Golden Zone und Hitze auf einen Blick."],
   ["markt","📈","Markt","Aktien, Krypto und Rohstoffe als Kacheln – wie Finanzen100."],
   ["chart","🕯️","Live-Chart","Live-Charts mit deinen eigenen Indikatoren."],
@@ -306,6 +307,7 @@ const APPS=[
   ["auto","🚗","Auto-Logbuch","Touran: Tanken, Werkstatt, TÜV und Reifen."],
   ["behoerden","🏛️","Behörden-Übersetzer","Briefe vom Amt, der Krankenkasse oder dem Vermieter einfach erklärt."],
   ["diktat","🎙️","Diktiergerät","Diktieren, Handschrift scannen, Notizen und Aufgaben."],
+  ["echtcheck","🔎","Echt-Check","Echt oder KI? Bilder, Screenshots und Videos prüfen."],
   ["ehrenamt","🤝","Ehrenamt-Finder","In drei Fragen das passende Ehrenamt finden."],
   ["einkauf","🛒","Einkauf","Einkaufsliste mit Angeboten der Märkte."],
   ["handy","📱","Handy-Dashboard","Alles Wichtige fürs Handy auf einen Blick."],
@@ -316,6 +318,7 @@ const APPS=[
   ["office","📝","Office","Word, Excel, PowerPoint, PDF-Leser, Notizen, Editor, Webseiten und mehr – alles in einer App."],
   ["organizer","🗂️","Organizer","Dokumente, Excel, Notizen, E-Mail-Adressen und Webseiten an einem Ort."],
   ["rechner","🧮","Rechner","Der Taschenrechner."],
+  ["scan","📄","Scan","Dokumente mit der Handykamera scannen und in Ordnern ablegen."],
   ["steuer","🧾","Steuer-Kompass","Einkommensteuer schätzen – Erstattung sofort sehen."],
   ["tanken","⛽","Tanken","Aktuelle Spritpreise in der Umgebung."],
   ["uebersetzer","🌍","Übersetzer","Sprechen und Text in 17 Sprachen."],
@@ -353,7 +356,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
