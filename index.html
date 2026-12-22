@@ -8,6 +8,16 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Kompass">
 <title>Kompass Apps – Startseite</title>
+<meta name="description" content="Alle Apps auf einen Blick.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="de_DE">
+<meta property="og:title" content="Kompass Apps – Startseite">
+<meta property="og:description" content="Alle Apps auf einen Blick.">
+<meta property="og:url" content="https://start.kompassapps.de/">
+<meta property="og:image" content="https://start.kompassapps.de/vorschau.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,7 +25,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700;800&display=swap" rel="stylesheet">
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("kompass_thema")||"dunkel"}catch(e){}</script>
 <style>
-:root{--bg:var(--bg);--card:#0f1620;--card2:#0b1118;--line:#1b2532;--txt:#dfe6ef;--mut:#7f8b9c;
+:root{--bg:#05080d;--card:#0f1620;--card2:#0b1118;--line:#1b2532;--txt:#dfe6ef;--mut:#7f8b9c;
  --grn:#1fcf8f;--red:#f0605d;--gold:#f5c542;--blue:#4c9aff;--lila:#b388ff;--orange:#ff9f43;--acc:var(--grn);
  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -160,6 +170,41 @@ header.kopf{position:relative}
 .kurs b{color:var(--txt)}
 .kurs .usd{font-size:.72rem;font-weight:600;color:var(--gold);margin-top:1px;letter-spacing:.02em}
 .pille{font-family:var(--mono);font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:8px;background:var(--bg)}
+/* ---------- Schnellzugriff ---------- */
+.stern{padding:6px;margin:-6px}
+.teil{background:none;border:none;color:var(--mut);cursor:pointer;padding:8px;margin:-8px 0 -8px auto;display:inline-flex;line-height:0;border-radius:10px}
+.teil:hover{color:var(--f)}.teil svg{width:18px;height:18px}
+.k .fuss .teil+.pf{margin-left:4px}
+.zeile1{display:flex;gap:8px;margin-top:22px}.zeile1 .suche{flex:1;margin:0;min-width:0}
+.kn{flex:none;width:48px;border-radius:14px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:1.25rem;cursor:pointer;transition:.2s}
+.kn:hover,.kn.an{border-color:var(--gold);box-shadow:0 0 14px color-mix(in srgb,var(--gold) 25%,transparent)}
+.lz{margin-top:16px}.lz .meta{margin-bottom:8px}
+.lz .r{display:flex;gap:10px;overflow-x:auto;scrollbar-width:none;margin:0 -14px;padding:2px 14px 6px}
+.lz .r::-webkit-scrollbar{display:none}
+.lz a{flex:none;width:76px;text-align:center;text-decoration:none;color:var(--txt);font-size:.72rem;line-height:1.25;overflow-wrap:break-word;hyphens:auto}
+.lz a i{display:grid;place-items:center;width:58px;height:58px;margin:0 auto 6px;border-radius:17px;font-style:normal;font-size:1.75rem;background:color-mix(in srgb,var(--f) 13%,var(--card));border:1px solid color-mix(in srgb,var(--f) 40%,var(--line))}
+.lz a:active i{transform:scale(.93)}
+.tipp .t{padding-right:64px}
+/* Ansicht als App-Symbole */
+.symbole #bereiche .bento{grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:14px 8px}
+.symbole #bereiche .k{grid-column:auto!important;min-height:0;align-items:center;text-align:center;padding:2px;background:none;border:none;box-shadow:none;overflow:visible}
+.symbole #bereiche .k::before,.symbole #bereiche .k::after,.symbole #bereiche .d,.symbole #bereiche .fuss,.symbole #bereiche .stern{display:none}
+.symbole #bereiche .k .i{position:static;display:grid;place-items:center;width:62px;height:62px;border-radius:18px;font-size:1.9rem;background:color-mix(in srgb,var(--f) 13%,var(--card));border:1px solid color-mix(in srgb,var(--f) 40%,var(--line));filter:none}
+.symbole #bereiche .k .t{font:500 .74rem/1.25 var(--sans);letter-spacing:0;text-transform:none;color:var(--txt);padding:0;margin-top:6px;max-width:100%;overflow-wrap:break-word;hyphens:auto}
+.keine{padding:22px;text-align:center;color:var(--mut)}
+/* Würfel */
+#wurf{position:fixed;inset:0;z-index:50;display:grid;place-items:center;background:#000b;backdrop-filter:blur(6px);padding:20px}
+#wurf[hidden]{display:none}
+#wurf .card{width:min(360px,100%);text-align:center;margin:0;--acc:var(--gold)}
+#wurf .gr{font-size:4.6rem;line-height:1.2}#wurf .rollt{animation:roll .18s linear infinite}
+@keyframes roll{50%{transform:translateY(-8px) rotate(8deg)}}
+#wurf .nm{font:800 1.2rem var(--mono);margin:6px 0}#wurf .reihe{justify-content:center;margin-top:16px}#wurf a.btn{text-decoration:none}
+/* Winter */
+#schnee{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:-1}
+#schnee i{position:absolute;top:-12px;width:var(--g);height:var(--g);border-radius:50%;background:#fff;opacity:.5;animation:fall var(--z) linear var(--v) infinite}
+html[data-thema=hell] #schnee i{background:#9db7d6}
+@keyframes fall{to{transform:translate(var(--x),105vh)}}
+@media(prefers-reduced-motion:reduce){#schnee{display:none}}
 footer{color:var(--mut);font-family:var(--mono);font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;text-align:center;margin:36px 0 10px}
 </style>
 </head>
@@ -170,6 +215,7 @@ footer{color:var(--mut);font-family:var(--mono);font-size:.68rem;letter-spacing:
  <div style="display:flex;gap:10px;align-items:center"><div id="uhr"></div><button class="thema" id="themaBtn" title="Hell/Dunkel" style="position:static">☀️</button></div>
 </div>
 
+<div class="lz" id="zuletzt" style="margin:0 0 16px" hidden></div>
 <div class="bento anim" id="infos">
  <div class="k" style="--f:var(--gold)"><div class="t">Wetter Ergolding</div><div class="i" id="w-ico">🌤️</div>
   <div class="w-gross" id="w-temp">–</div><div class="d" id="w-txt">wird geladen …</div>
@@ -178,15 +224,17 @@ footer{color:var(--mut);font-family:var(--mono);font-size:.68rem;letter-spacing:
   <div id="krypto" style="margin-top:10px"><div class="d">wird geladen …</div></div>
   <div class="fuss"><span id="k-stand">Stand –</span><a class="pf" href="https://markt.kompassapps.de" style="text-decoration:none">›</a></div></div>
  <div class="k" style="--f:var(--blue)"><div class="t">Heute</div><div class="i">📅</div>
-  <div class="w-gross" id="datum" style="font-size:1.35rem"></div><div class="d" id="kw"></div>
-  <div class="fuss"><span id="jahrTxt"></span><div class="bar"><div id="jahrBar" style="width:0"></div></div></div></div>
+  <div class="w-gross" id="datum" style="font-size:1.35rem;padding-right:52px"></div><div class="d" id="kw"></div>
+  <div class="d" id="fest" hidden></div><div class="fuss"><span id="jahrTxt"></span><div class="bar"><div id="jahrBar" style="width:0"></div></div></div></div>
 </div>
 
-<div style="margin-top:22px"><input class="suche" id="suche" placeholder="🔍  App suchen …" autocomplete="off"></div>
+<div class="zeile1"><input class="suche" id="suche" type="search" placeholder="🔍  App suchen …" aria-label="App suchen" autocomplete="off"><button class="kn" id="wuerfel" title="Überrasch mich" aria-label="Überrasch mich: zufällige App">🎲</button><button class="kn" id="ansicht" aria-label="Ansicht wechseln">▦</button></div>
 <nav id="spruenge" style="margin:14px -14px 0"></nav>
 <div id="bereiche"></div>
+<div class="keine" id="keine" hidden>Keine App gefunden. Versuch ein anderes Wort.</div>
 <footer>kompassapps.de · ★ antippen = Favorit</footer>
 </div>
+<div id="wurf" hidden role="dialog" aria-modal="true" aria-label="Überrasch mich"><div class="card"><div class="gr" id="wIco"></div><div class="nm" id="wName"></div><div class="mini" id="wText"></div><div class="reihe"><a class="btn" id="wAuf">Öffnen</a><button class="btn grau" id="wNoch">🎲 Nochmal</button><button class="btn grau" id="wZu">Schließen</button></div></div></div>
 
 <script>/* gemeinsame Helfer */
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
@@ -319,6 +367,7 @@ const APPS=[
   ["organizer","🗂️","Organizer","Dokumente, Excel, Notizen, E-Mail-Adressen und Webseiten an einem Ort."],
   ["rechner","🧮","Rechner","Der Taschenrechner."],
   ["scan","📄","Scan","Dokumente mit der Handykamera scannen und in Ordnern ablegen."],
+  ["sport","🏃","Sport","Laufen, Gehen und Radfahren aufzeichnen – mit Strecke, Tempo und Verlauf."],
   ["steuer","🧾","Steuer-Kompass","Einkommensteuer schätzen – Erstattung sofort sehen."],
   ["tanken","⛽","Tanken","Aktuelle Spritpreise in der Umgebung."],
   ["uebersetzer","🌍","Übersetzer","Sprechen und Text in 17 Sprachen."],
@@ -356,16 +405,19 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten","navi","foto","karte","programmieren","zugsimulator","ki-vergleich","erdkunde","geographie","geschichte","erstehilfe","faktencheck","finanz","hausaufgaben","kinder","sprache","steuerhelfer","arzt","behoerden","ehrenamt","vertraege","oma","reste","erfolg","suno","bussimulator"];
+const NEU=["sport","echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
 
+/* Suche: Umlaute egal, dazu Wörter aus dem Alltag */
+const norm=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
+const WORT={sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
 function kachel({a,f},breit,extra=""){const [sub,ico,name,besch]=a;const neu=NEU.includes(sub);const fav=favs.includes(sub);
- return `<a class="k ${breit?"breit":""} ${extra}" style="--f:var(${f})" href="https://${sub}.kompassapps.de" data-s="${(name+" "+besch+" "+sub).toLowerCase()}">
+ return `<a class="k ${breit?"breit":""} ${extra}" style="--f:var(${f})" href="https://${sub}.kompassapps.de" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
  <button class="stern ${fav?"an":""}" data-fav="${sub}" aria-label="Favorit">★</button><div class="i">${ico}</div>
  <div class="t">${name}</div><div class="d">${besch}</div>
- <div class="fuss">${neu?'<span class="neu">Neu</span>':""}<span>${sub}</span><span class="pf">›</span></div></a>`}
+ <div class="fuss">${neu?'<span class="neu">Neu</span>':""}<span>${sub}</span><button class="teil" data-teil="${sub}" aria-label="${name} teilen" title="Link teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><span class="pf">›</span></div></a>`}
 function gruppe(L){const n=L.length,breit=n%3===2;const zellen=n+(breit?1:0);
  return L.map((x,i)=>{let e="";if(i===n-1){if(zellen%2===1)e+=" voll2";if(!breit&&n%3===1)e+=" voll3";}return kachel(x,breit&&i===0,e)}).join("")}
 function zeichnen(){let h="";
@@ -385,8 +437,9 @@ document.addEventListener("click",e=>{
  const b=e.target.closest("[data-b]");if(b){setAuf(b.dataset.b,true);document.getElementById(b.dataset.b)?.scrollIntoView({behavior:"smooth",block:"start"})}});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-fav]");if(!b)return;e.preventDefault();const s=b.dataset.fav;
  favs=favs.includes(s)?favs.filter(x=>x!==s):[...favs,s];ls.set("kompass_favs",favs);zeichnen()});
-function filtern(){const q=$("#suche").value.trim().toLowerCase();
- $$(".k[data-s]").forEach(k=>k.style.display=!q||k.dataset.s.includes(q)?"":"none");
+function filtern(){const q=norm($("#suche").value.trim()),W=q.split(/\s+/);
+ $$(".k[data-s]").forEach(k=>k.style.display=!q||W.every(w=>k.dataset.s.includes(w))?"":"none");
+ $("#keine").hidden=!q||$$(".k[data-s]").some(k=>k.style.display!=="none");
  $$("#bereiche .bereich").forEach(b=>{b.style.display=[...b.querySelectorAll(".k")].some(k=>k.style.display!=="none")?"":"none";b.classList.toggle("zu",q?false:!offen(b.dataset.id))});
  $(".alle").style.display=q?"none":""}
 $("#suche").addEventListener("input",filtern);
@@ -418,7 +471,36 @@ async function krypto(){try{
   return `<div class="kurs"><b>${n[k]}${k==="bitcoin"?`<div class="usd">${j[k].usd.toLocaleString("de-DE",{maximumFractionDigits:0})} $</div>`:""}</b><span>${j[k].eur.toLocaleString("de-DE",{maximumFractionDigits:j[k].eur<100?2:0})} €<span class="pille ${p?"up":"down"}">${p?"▲ +":"▼ "}${c.toFixed(1).replace(".",",")} %</span></span></div>`}).join("");
  $("#k-stand").textContent="Stand "+new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"});
 }catch(e){$("#krypto").innerHTML='<div class="d">Nicht erreichbar – <a href="https://markt.kompassapps.de">Markt öffnen</a></div>'}}
-zeichnen();wetter();krypto();setInterval(krypto,120000);
+/* Zuletzt benutzt */
+let letzte=ls.get("kompass_zuletzt",[]);
+const finde=s=>ALLE.find(x=>x.a[0]===s);
+function zeigeLetzte(){const L=letzte.map(finde).filter(Boolean).slice(0,8),z=$("#zuletzt");z.hidden=!L.length;
+ z.innerHTML='<div class="meta">Zuletzt benutzt</div><div class="r">'+L.map(({a,f})=>`<a style="--f:var(${f})" href="https://${a[0]}.kompassapps.de" data-app="${a[0]}"><i>${a[1]}</i>${a[2]}</a>`).join("")+"</div>"}
+document.addEventListener("click",e=>{const t=e.target.closest("[data-teil]");
+ if(t){e.preventDefault();const x=finde(t.dataset.teil),url="https://"+x.a[0]+".kompassapps.de";
+  if(navigator.share)navigator.share({title:x.a[2],text:x.a[2]+" – "+x.a[3],url}).catch(()=>{});
+  else navigator.clipboard?.writeText(url).then(()=>{const m=$("#gruss"),a=m.textContent;m.textContent="✅ Link kopiert: "+url;setTimeout(()=>m.textContent=a,3000)}).catch(()=>{});return}
+ const l=e.target.closest("[data-app]");if(l&&!e.target.closest("button")){letzte=[l.dataset.app,...letzte.filter(x=>x!==l.dataset.app)].slice(0,12);ls.set("kompass_zuletzt",letzte);setTimeout(zeigeLetzte,400)}});
+/* App des Tages: jeden Tag eine andere */
+(function(){const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),x=ALLE[(n*37)%ALLE.length],[sub,ico,name,besch]=x.a;
+ const e=document.createElement("a");e.className="k tipp voll3";e.style.setProperty("--f",`var(${x.f})`);e.href=`https://${sub}.kompassapps.de`;e.dataset.app=sub;
+ e.innerHTML=`<div class="meta">App des Tages</div><div class="i">${ico}</div><div class="t">${name}</div><div class="d">${besch}</div>`;$("#infos").appendChild(e)})();
+/* Würfel: am liebsten eine App, die lange nicht offen war */
+let wt;function wuerfeln(){clearInterval(wt);$("#wurf").hidden=false;const rest=ALLE.filter(x=>!letzte.includes(x.a[0])),P=rest.length?rest:ALLE,nimm=()=>P[Math.floor(Math.random()*P.length)];
+ const ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;let i=0;$("#wIco").classList.add("rollt");$("#wAuf").style.visibility="hidden";$("#wText").textContent="";$("#wName").textContent="…";
+ wt=setInterval(()=>{const x=nimm();$("#wIco").textContent=x.a[1];if(++i<(ruhig?1:11))return;clearInterval(wt);$("#wIco").classList.remove("rollt");$("#wName").textContent=x.a[2];$("#wText").textContent=x.a[3];const a=$("#wAuf");a.href=`https://${x.a[0]}.kompassapps.de`;a.dataset.app=x.a[0];a.style.visibility="";a.focus()},90)}
+const wZu=()=>{clearInterval(wt);$("#wurf").hidden=true};
+$("#wuerfel").onclick=$("#wNoch").onclick=wuerfeln;$("#wZu").onclick=wZu;$("#wurf").onclick=e=>{if(e.target.id==="wurf")wZu()};addEventListener("keydown",e=>{if(e.key==="Escape")wZu()});
+/* Ansicht: große Kacheln oder App-Symbole */
+function ansicht(v){document.body.classList.toggle("symbole",v==="symbole");const b=$("#ansicht");b.textContent=v==="symbole"?"☰":"▦";b.title=v==="symbole"?"Große Kacheln zeigen":"Als App-Symbole zeigen";ls.set("kompass_ansicht",v)}
+$("#ansicht").onclick=()=>ansicht(document.body.classList.contains("symbole")?"kacheln":"symbole");ansicht(ls.get("kompass_ansicht","kacheln"));
+/* Feste und Winter */
+(function(){const d=new Date(),y=d.getFullYear(),m=d.getMonth()+1,t=d.getDate(),h=new Date(y,m-1,t),bis=(mo,ta)=>Math.round((new Date(y,mo-1,ta)-h)/864e5);let s="";
+ if(m===12&&t<24){const n=bis(12,24);s=`🎄 ${n===1?"Morgen ist":`Noch ${n} Tage bis`} Heiligabend`}else if(m===12&&t<27)s="🎄 Frohe Weihnachten!";else if(m===12){const n=bis(12,31);s=n?`🎆 Noch ${n} ${n===1?"Tag":"Tage"} bis Silvester`:"🎆 Guten Rutsch!"}else if(m===1&&t<7)s=`🍀 Frohes neues Jahr ${y}!`;
+ if(s){$("#fest").hidden=false;$("#fest").textContent=s}
+ if((m===12||(m===1&&t<7))&&!matchMedia("(prefers-reduced-motion:reduce)").matches){const c=document.createElement("div");c.id="schnee";c.setAttribute("aria-hidden","true");
+  for(let i=0;i<22;i++){const f=document.createElement("i"),z=14+Math.random()*16;f.style.cssText=`left:${Math.random()*100}%;--g:${2+Math.random()*4}px;--z:${z}s;--v:-${Math.random()*z}s;--x:${Math.random()*80-40}px`;c.appendChild(f)}document.body.appendChild(c)}})();
+zeichnen();zeigeLetzte();wetter();krypto();setInterval(krypto,120000);
 
 /* Hell/Dunkel-Umschalter */
 (function(){const b=document.getElementById("themaBtn");if(!b)return;const set=t=>{document.documentElement.dataset.thema=t;b.textContent=t==="hell"?"🌙":"☀️";b.title=t==="hell"?"Dunkel":"Hell";
@@ -427,5 +509,6 @@ zeichnen();wetter();krypto();setInterval(krypto,120000);
 
 if("serviceWorker" in navigator&&location.protocol==="https:"){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 </script>
+<script src="kompass-farben.js"></script>
 </body>
 </html>
