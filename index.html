@@ -305,11 +305,14 @@ const APPS=[
  {g:"Lernen & Wissen",f:"--gold",l:[
   ["angeln","🎣","Angel-Schule","Fischkunde, Ausrüstung, Knoten, Köder und Recht in Bayern."],
   ["technik","⚙️","Auto-Technik-Schule","Motor, Getriebe, Turbo, E-Auto und Akku."],
+  ["betrug","🚨","Betrugs-Alarm","Enkeltrick, Phishing und Fake-Shops erkennen – mit Übungen und Notfallplan."],
+  ["bewerbung","💼","Bewerbungs-Trainer","Lebenslauf, Anschreiben und Vorstellungsgespräch üben."],
   ["boxen","🥊","Box-Chronik","Schwergewichts-Weltmeister von Ali bis heute – Bilanz und jeder WM-Kampf."],
   ["chartschule","🕯️","Chart-Schule","Kerzen, Muster und Trendlinien einfach erklärt."],
   ["programmieren","👨‍💻","Code-Kompass","Programmieren lernen mit Kompi – von der ersten Anleitung bis Python."],
   ["computer","💻","Computer-Schule","Wie ein Computer funktioniert – vom Prozessor bis zum Speicher."],
   ["ct","☢️","CT-Schule","Röntgentechnik und Computertomographie verstehen."],
+  ["einbuergerung","🇩🇪","Einbürgerungs-Trainer","Alle Fragen für den Einbürgerungstest – mit Erklärungen in 5 Sprachen."],
   ["eauto","🔋","Elektroauto-Schule","Akku, E-Motor, Laden, Reichweite und Kosten."],
   ["erdkunde","🌍","Erdkunde-Schule","Kontinente, Länder, Klima und unsere Erde – einfach erklärt."],
   ["erfinder","💡","Erfinder-Schule","Erfindungen, die die Welt verändert haben."],
@@ -330,6 +333,7 @@ const APPS=[
   ["guss","🔬","Gussfehler-Schule","Porosität, Gasblasen, Lunker und Kernbruch."],
   ["hausaufgaben","📚","Hausaufgaben-Coach","Rückfragen und gestufte Tipps statt fertiger Lösungen."],
   ["kernkraft","🏭","Kernkraftwerk-Schule","Wie ein Kernkraftwerk Strom erzeugt – Reaktor, Turbine, Sicherheit."],
+  ["ki-fuehrerschein","📜","KI-Führerschein","Künstliche Intelligenz einfach erklärt – mit Übungen, Quiz und Urkunde."],
   ["ki","🤖","KI-Schule","Wie ein KI-Modell denkt und lernt."],
   ["ki-vergleich","📊","KI-Vergleich","KI-Modelle vergleichen – Leistung, Tempo und Preis auf einen Blick."],
   ["kinder","🧒","Kinder-Charts","Geld, Firmen, Aktien und Sparen spielerisch lernen – mit Kompi."],
@@ -340,6 +344,7 @@ const APPS=[
   ["naturgewalten","🌪️","Naturgewalten-Schule","Gewitter, Tornados, Hurrikane, Vulkane, Erdbeben."],
   ["physik","🧲","Physik-Schule","Physik im Alltag – einfach erklärt."],
   ["quanten","⚛️","Quanten-Schule","Quantenphysik Schritt für Schritt – mit Erklärbildern."],
+  ["reparieren","🛠️","Reparieren statt Wegwerfen","Fehler finden und selbst reparieren: 10 Geräte mit Zeichnungen Schritt für Schritt."],
   ["reparatur","🔧","Reparatur-Schule","Reparieren statt wegwerfen – mit kurzen Erklärvideos."],
   ["almanac","📖","Sports Almanac","Alle großen Sieger aus 77 Jahren Sport – 1950 bis 2026."],
   ["sprache","🗣️","Sprach-Tandem","Deutsch für Arzt, Schule, Amt, Bewerbung, Einkaufen und Telefon."],
@@ -361,10 +366,14 @@ const APPS=[
   ["handy","📱","Handy-Dashboard","Alles Wichtige fürs Handy auf einen Blick."],
   ["kalender","🗓️","Kalender","Termine und Notizbuch."],
   ["navi","🧭","Kompass Navi","Navigation mit Sprachansage für Auto, Fahrrad und zu Fuß."],
+  ["verkehr","🚧","Kompass Verkehr","Aktuelle Staus, Sperrungen und Baustellen auf deutschen Autobahnen."],
   ["karte","🗺️","Live-Karte","Flugzeuge, Schiffe, Satelliten und Webcams live auf der Karte."],
+  ["mieter","🔑","Mieter-Kompass","Mietrecht einfach erklärt: Checklisten, Rechner und Musterbriefe."],
   ["mogel","🔎","Mogel-Check","Mogelpackungen erkennen."],
+  ["notfallordner","🗃️","Notfall-Ordner","Alles Wichtige für den Ernstfall ordnen – Schritt für Schritt für die Familie."],
   ["office","📝","Office","Word, Excel, PowerPoint, PDF-Leser, Notizen, Editor, Webseiten und mehr – alles in einer App."],
   ["organizer","🗂️","Organizer","Dokumente, Excel, Notizen, E-Mail-Adressen und Webseiten an einem Ort."],
+  ["pflege","🧡","Pflege-Kompass","Pflegegrad, Pflegegeld und Entlastung einfach erklärt – mit Tagebuch und Checklisten."],
   ["rechner","🧮","Rechner","Der Taschenrechner."],
   ["scan","📄","Scan","Dokumente mit der Handykamera scannen und in Ordnern ablegen."],
   ["sport","🏃","Sport","Laufen, Gehen und Radfahren aufzeichnen – mit Strecke, Tempo und Verlauf."],
@@ -394,7 +403,10 @@ const APPS=[
   ["baggersimulator","🚜","Bagger-Simulator","Mit dem 22-Tonnen-Kettenbagger Gräben ausheben und Kipper beladen."],
   ["feuerwehrsimulator","🚒","Feuerwehr-Simulator","Mit Löschfahrzeug oder Drehleiter zum Brand fahren, löschen und retten."],
   ["fussball","⚽","Fußball-Live","Ergebnisse, Tabellen, Aufstellungen."],
-  ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."]]},
+  ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."],
+  ["kompass-3d","🌋","Kompass 3D","Vulkan, Tsunami, Hurrikan, Tornado, Flugzeug, Rakete und Schwarzes Loch in 3D mit Ton.","naturgewalten.kompassapps.de/3d/"],
+  ["bahnhof","🚉","Verlassener Bahnhof","Eine verlassene Bahnhofshalle in 3D zum Durchlaufen."],
+  ["hamam","♨️","Hamam","Ein türkisches Bad in 3D zum Durchlaufen."]]},
  {g:"Medien & Kreativ",f:"--red",l:[
   ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
   ["video","🎞️","Video-Schnitt","Videos kürzen und verlängern – im gleichen Format speichern."],
@@ -405,16 +417,18 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["sport","echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten"];
+const NEU=["betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege","kompass-3d","bahnhof","hamam","sport","echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
 
 /* Suche: Umlaute egal, dazu Wörter aus dem Alltag */
 const norm=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-const WORT={sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
+const WORT={betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
+/* Adresse: eigene Subdomain oder feste Adresse als 5. Angabe */
+const adr=a=>"https://"+(a[4]||a[0]+".kompassapps.de");
 function kachel({a,f},breit,extra=""){const [sub,ico,name,besch]=a;const neu=NEU.includes(sub);const fav=favs.includes(sub);
- return `<a class="k ${breit?"breit":""} ${extra}" style="--f:var(${f})" href="https://${sub}.kompassapps.de" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
+ return `<a class="k ${breit?"breit":""} ${extra}" style="--f:var(${f})" href="${adr(a)}" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
  <button class="stern ${fav?"an":""}" data-fav="${sub}" aria-label="Favorit">★</button><div class="i">${ico}</div>
  <div class="t">${name}</div><div class="d">${besch}</div>
  <div class="fuss">${neu?'<span class="neu">Neu</span>':""}<span>${sub}</span><button class="teil" data-teil="${sub}" aria-label="${name} teilen" title="Link teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><span class="pf">›</span></div></a>`}
@@ -475,20 +489,20 @@ async function krypto(){try{
 let letzte=ls.get("kompass_zuletzt",[]);
 const finde=s=>ALLE.find(x=>x.a[0]===s);
 function zeigeLetzte(){const L=letzte.map(finde).filter(Boolean).slice(0,8),z=$("#zuletzt");z.hidden=!L.length;
- z.innerHTML='<div class="meta">Zuletzt benutzt</div><div class="r">'+L.map(({a,f})=>`<a style="--f:var(${f})" href="https://${a[0]}.kompassapps.de" data-app="${a[0]}"><i>${a[1]}</i>${a[2]}</a>`).join("")+"</div>"}
+ z.innerHTML='<div class="meta">Zuletzt benutzt</div><div class="r">'+L.map(({a,f})=>`<a style="--f:var(${f})" href="${adr(a)}" data-app="${a[0]}"><i>${a[1]}</i>${a[2]}</a>`).join("")+"</div>"}
 document.addEventListener("click",e=>{const t=e.target.closest("[data-teil]");
- if(t){e.preventDefault();const x=finde(t.dataset.teil),url="https://"+x.a[0]+".kompassapps.de";
+ if(t){e.preventDefault();const x=finde(t.dataset.teil),url=adr(x.a);
   if(navigator.share)navigator.share({title:x.a[2],text:x.a[2]+" – "+x.a[3],url}).catch(()=>{});
   else navigator.clipboard?.writeText(url).then(()=>{const m=$("#gruss"),a=m.textContent;m.textContent="✅ Link kopiert: "+url;setTimeout(()=>m.textContent=a,3000)}).catch(()=>{});return}
  const l=e.target.closest("[data-app]");if(l&&!e.target.closest("button")){letzte=[l.dataset.app,...letzte.filter(x=>x!==l.dataset.app)].slice(0,12);ls.set("kompass_zuletzt",letzte);setTimeout(zeigeLetzte,400)}});
 /* App des Tages: jeden Tag eine andere */
 (function(){const n=Math.floor((Date.now()-new Date().getTimezoneOffset()*6e4)/864e5),x=ALLE[(n*37)%ALLE.length],[sub,ico,name,besch]=x.a;
- const e=document.createElement("a");e.className="k tipp voll3";e.style.setProperty("--f",`var(${x.f})`);e.href=`https://${sub}.kompassapps.de`;e.dataset.app=sub;
+ const e=document.createElement("a");e.className="k tipp voll3";e.style.setProperty("--f",`var(${x.f})`);e.href=adr(x.a);e.dataset.app=sub;
  e.innerHTML=`<div class="meta">App des Tages</div><div class="i">${ico}</div><div class="t">${name}</div><div class="d">${besch}</div>`;$("#infos").appendChild(e)})();
 /* Würfel: am liebsten eine App, die lange nicht offen war */
 let wt;function wuerfeln(){clearInterval(wt);$("#wurf").hidden=false;const rest=ALLE.filter(x=>!letzte.includes(x.a[0])),P=rest.length?rest:ALLE,nimm=()=>P[Math.floor(Math.random()*P.length)];
  const ruhig=matchMedia("(prefers-reduced-motion:reduce)").matches;let i=0;$("#wIco").classList.add("rollt");$("#wAuf").style.visibility="hidden";$("#wText").textContent="";$("#wName").textContent="…";
- wt=setInterval(()=>{const x=nimm();$("#wIco").textContent=x.a[1];if(++i<(ruhig?1:11))return;clearInterval(wt);$("#wIco").classList.remove("rollt");$("#wName").textContent=x.a[2];$("#wText").textContent=x.a[3];const a=$("#wAuf");a.href=`https://${x.a[0]}.kompassapps.de`;a.dataset.app=x.a[0];a.style.visibility="";a.focus()},90)}
+ wt=setInterval(()=>{const x=nimm();$("#wIco").textContent=x.a[1];if(++i<(ruhig?1:11))return;clearInterval(wt);$("#wIco").classList.remove("rollt");$("#wName").textContent=x.a[2];$("#wText").textContent=x.a[3];const a=$("#wAuf");a.href=adr(x.a);a.dataset.app=x.a[0];a.style.visibility="";a.focus()},90)}
 const wZu=()=>{clearInterval(wt);$("#wurf").hidden=true};
 $("#wuerfel").onclick=$("#wNoch").onclick=wuerfeln;$("#wZu").onclick=wZu;$("#wurf").onclick=e=>{if(e.target.id==="wurf")wZu()};addEventListener("keydown",e=>{if(e.key==="Escape")wZu()});
 /* Ansicht: große Kacheln oder App-Symbole */
