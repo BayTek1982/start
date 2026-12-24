@@ -26,7 +26,7 @@
 <script>try{document.documentElement.dataset.thema=localStorage.getItem("kompass_thema")||"dunkel"}catch(e){}</script>
 <style>
 :root{--bg:#05080d;--card:#0f1620;--card2:#0b1118;--line:#1b2532;--txt:#dfe6ef;--mut:#7f8b9c;
- --grn:#1fcf8f;--red:#f0605d;--gold:#f5c542;--blue:#4c9aff;--lila:#b388ff;--orange:#ff9f43;--acc:var(--grn);
+ --grn:#1fcf8f;--red:#f0605d;--gold:#f5c542;--blue:#4c9aff;--lila:#b388ff;--cyan:#3fd0de;--orange:#ff9f43;--acc:var(--grn);
  --mono:"JetBrains Mono",ui-monospace,Consolas,monospace;--sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%}
@@ -115,7 +115,7 @@ section:not([hidden])>*:nth-child(n+6),.kpis>*:nth-child(n+6),.anim>*:nth-child(
 
 /* ---------- Hell-Modus ---------- */
 html[data-thema=hell]{--bg:#f3f5f8;--card:#ffffff;--card2:#eef1f5;--line:#d7dde5;--txt:#111a26;--mut:#5d6878;
- --grn:#0fa872;--red:#d9443f;--gold:#c99a0a;--blue:#2f7be0;--lila:#8a5ce6;--orange:#e7801c}
+ --grn:#0fa872;--red:#d9443f;--gold:#c99a0a;--blue:#2f7be0;--lila:#8a5ce6;--cyan:#0f8a99;--orange:#e7801c}
 html[data-thema=hell] body{background-image:radial-gradient(900px 400px at 100% -10%,color-mix(in srgb,var(--acc) 7%,transparent),transparent 70%)}
 html[data-thema=hell] .card,html[data-thema=hell] .kpi,html[data-thema=hell] .k{box-shadow:0 1px 3px #0000000d}
 html[data-thema=hell] h1{text-shadow:none}
@@ -170,6 +170,10 @@ header.kopf{position:relative}
 .kurs b{color:var(--txt)}
 .kurs .usd{font-size:.72rem;font-weight:600;color:var(--gold);margin-top:1px;letter-spacing:.02em}
 .pille{font-family:var(--mono);font-size:.72rem;font-weight:700;border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:8px;background:var(--bg)}
+/* ---------- Kacheln mit Bild (3D-Rundgänge) ---------- */
+.k.foto{background:linear-gradient(180deg,rgba(3,6,10,.12),rgba(3,6,10,.5) 45%,rgba(3,6,10,.94)),var(--foto) center/cover #05080d;--txt:#f1f5fa;--mut:#c6d0dc;color:#f1f5fa;min-height:210px}
+.k.foto .t,.k.foto .d{text-shadow:0 1px 6px #000}.k.foto .t{color:#fff;margin-top:auto}.k.foto .i{opacity:0}
+.symbole #bereiche .k.foto .i{opacity:1;background:var(--foto) center/cover;color:transparent;font-size:0}.symbole #bereiche .k.foto .t{text-shadow:none}
 /* ---------- Schnellzugriff ---------- */
 .stern{padding:6px;margin:-6px}
 .teil{background:none;border:none;color:var(--mut);cursor:pointer;padding:8px;margin:-8px 0 -8px auto;display:inline-flex;line-height:0;border-radius:10px}
@@ -298,6 +302,7 @@ const APPS=[
   ["markt","📈","Markt","Aktien, Krypto und Rohstoffe als Kacheln – wie Finanzen100."],
   ["chart","🕯️","Live-Chart","Live-Charts mit deinen eigenen Indikatoren."],
   ["btc","🟠","BTC-Terminal","Bitcoin live im Terminal – Bildschirm bleibt wach."],
+  ["bratanblick","👀","Bratan-Blick","Sechs Bitcoin-Charts mit Ampel – so, wie BitcoinBratan sie liest. Keine Anlageberatung."],
   ["hebel","⚖️","Hebelrechner","Margin, Hebel und Liquidationspreis – für OKX, BingX und Bitunix."],
   ["trading","📒","Trading-Tagebuch","Trades festhalten, Trefferquote sehen, Haltefrist im Blick."],
   ["nachrichten","📰","Meine Nachrichten","Das tägliche Börsen-Briefing."],
@@ -403,10 +408,21 @@ const APPS=[
   ["baggersimulator","🚜","Bagger-Simulator","Mit dem 22-Tonnen-Kettenbagger Gräben ausheben und Kipper beladen."],
   ["feuerwehrsimulator","🚒","Feuerwehr-Simulator","Mit Löschfahrzeug oder Drehleiter zum Brand fahren, löschen und retten."],
   ["fussball","⚽","Fußball-Live","Ergebnisse, Tabellen, Aufstellungen."],
-  ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."],
-  ["kompass-3d","🌋","Kompass 3D","Vulkan, Tsunami, Hurrikan, Tornado, Flugzeug, Rakete und Schwarzes Loch in 3D mit Ton.","naturgewalten.kompassapps.de/3d/"],
-  ["bahnhof","🚉","Verlassener Bahnhof","Eine verlassene Bahnhofshalle in 3D zum Durchlaufen."],
-  ["hamam","♨️","Hamam","Ein türkisches Bad in 3D zum Durchlaufen."]]},
+  ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."]]},
+ {g:"3D-Welten & Rundgänge",f:"--cyan",l:[
+  ["bahnhof","🚉","Verlassener Bahnhof","Bahnhofshalle mit alter Dampflok, zugewachsen und still."],
+  ["bibliothek","📚","Alte Bibliothek","Bibliothekssaal mit Galerie, Wendeltreppen und Büsten."],
+  ["bunker","🚪","Bunker","Alter Bunker mit Stahltüren und Schlafräumen."],
+  ["burg","🏰","Burg Eschenwacht","Burg mit Rittersaal, Kerzen und Kaminfeuer."],
+  ["grabkammer","🔥","Grabkammer","Felsengrab bei Fackellicht."],
+  ["hagiasophia","🕌","Hagia Sophia","Der Innenraum mit Kuppel und Leuchtern."],
+  ["hamam","♨️","Hamam","Türkisches Bad mit kleiner Geschichte: Feuer, Wasser, Dampf."],
+  ["kathedrale","⛪","Kathedrale","Ein Vormittag im Mittelschiff mit bunten Fenstern."],
+  ["kraftwerk","🏭","Altes Kraftwerk","Verlassene Turbinenhalle in der Abendsonne."],
+  ["leuchtturm","🗼","Leuchtturm im Sturm","Vom Eingang bis hinauf zur Laterne."],
+  ["manhattan","🌃","Manhattan bei Nacht","Straßenecke in New York im Regen."],
+  ["ubahn","🚇","Station Erlengrund","Verlassene U-Bahn-Station."],
+  ["kompass-3d","🌋","Kompass 3D","Vulkan, Tsunami, Hurrikan, Tornado, Flugzeug, Rakete und Schwarzes Loch in 3D mit Ton.","naturgewalten.kompassapps.de/3d/"]]},
  {g:"Medien & Kreativ",f:"--red",l:[
   ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
   ["video","🎞️","Video-Schnitt","Videos kürzen und verlängern – im gleichen Format speichern."],
@@ -417,18 +433,19 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege","kompass-3d","bahnhof","hamam","sport","echtcheck","scan","signal","stadien","schiffsimulator","baggersimulator","feuerwehrsimulator","beatstudio","staaten"];
+const NEU=["bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
 
 /* Suche: Umlaute egal, dazu Wörter aus dem Alltag */
 const norm=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-const WORT={betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
+const WORT={kathedrale:"kirche dom",hagiasophia:"istanbul moschee türkei",manhattan:"new york amerika",ubahn:"metro",bratanblick:"bitcoin streamer",hamam:"türkisches bad",leuchtturm:"meer",betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
 /* Adresse: eigene Subdomain oder feste Adresse als 5. Angabe */
 const adr=a=>"https://"+(a[4]||a[0]+".kompassapps.de");
+const BILD=new Set(["bahnhof", "hamam", "kathedrale", "bunker", "bibliothek", "kraftwerk", "grabkammer", "burg", "ubahn", "hagiasophia", "manhattan"]);
 function kachel({a,f},breit,extra=""){const [sub,ico,name,besch]=a;const neu=NEU.includes(sub);const fav=favs.includes(sub);
- return `<a class="k ${breit?"breit":""} ${extra}" style="--f:var(${f})" href="${adr(a)}" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
+ return `<a class="k ${breit?"breit":""} ${extra} ${BILD.has(sub)?"foto":""}" style="--f:var(${f})${BILD.has(sub)?`;--foto:url(bilder/${sub}.jpg)`:""}" href="${adr(a)}" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
  <button class="stern ${fav?"an":""}" data-fav="${sub}" aria-label="Favorit">★</button><div class="i">${ico}</div>
  <div class="t">${name}</div><div class="d">${besch}</div>
  <div class="fuss">${neu?'<span class="neu">Neu</span>':""}<span>${sub}</span><button class="teil" data-teil="${sub}" aria-label="${name} teilen" title="Link teilen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 10.5l6.8-4M8.6 13.5l6.8 4"/></svg></button><span class="pf">›</span></div></a>`}
