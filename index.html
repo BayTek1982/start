@@ -342,6 +342,7 @@ const APPS=[
   ["ki","🤖","KI-Schule","Wie ein KI-Modell denkt und lernt."],
   ["ki-vergleich","📊","KI-Vergleich","KI-Modelle vergleichen – Leistung, Tempo und Preis auf einen Blick."],
   ["kinder","🧒","Kinder-Charts","Geld, Firmen, Aktien und Sparen spielerisch lernen – mit Kompi."],
+  ["mensch","🧍","Kompass Körper","Der Körper in 3D: Stelle antippen, Beschwerden und Krankheiten einfach erklärt."],
   ["koerper","🫀","Körper-Schule","Der menschliche Körper – Organe, Knochen, Muskeln."],
   ["blockchain","⛓️","Krypto-Schule","Blockchain, Wallets, Futures, Hebel und Steuern."],
   ["lernen","🎓","Lern-App","Mathe und Englisch für die Kinder – spielerisch."],
@@ -371,6 +372,7 @@ const APPS=[
   ["handy","📱","Handy-Dashboard","Alles Wichtige fürs Handy auf einen Blick."],
   ["kalender","🗓️","Kalender","Termine und Notizbuch."],
   ["navi","🧭","Kompass Navi","Navigation mit Sprachansage für Auto, Fahrrad und zu Fuß."],
+  ["seele","🌅","Kompass Seele","Geführtes Erstgespräch zur seelischen Gesundheit. Anonym, keine Diagnose."],
   ["verkehr","🚧","Kompass Verkehr","Aktuelle Staus, Sperrungen und Baustellen auf deutschen Autobahnen."],
   ["karte","🗺️","Live-Karte","Flugzeuge, Schiffe, Satelliten und Webcams live auf der Karte."],
   ["touran","🚙","Mein Touran","Zum Zerlegen: 39 Bauteile antippen, einfach erklärt, mit Fehlersuche."],
@@ -423,7 +425,7 @@ const APPS=[
   ["leuchtturm","🗼","Leuchtturm im Sturm","Vom Eingang bis hinauf zur Laterne."],
   ["manhattan","🌃","Manhattan bei Nacht","Straßenecke in New York im Regen."],
   ["ubahn","🚇","Station Erlengrund","Verlassene U-Bahn-Station."],
-  ["venedig","🛶","Venedig","Die Rialtobrücke am frühen Morgen, mit Gondeln am Canal Grande."],
+  ["venedig","🛶","Venedig","Rialtobrücke und Markusplatz am frühen Morgen, mit Ton."],
   ["winterschloss","❄️","Winterschloss","Verschneites Schloss am Abend mit Schlucht, Brücke und Rundflug."],
   ["kompass-3d","🌋","Kompass 3D","Vulkan, Tsunami, Hurrikan, Tornado, Flugzeug, Rakete und Schwarzes Loch in 3D mit Ton.","naturgewalten.kompassapps.de/3d/"]]},
  {g:"Medien & Kreativ",f:"--red",l:[
@@ -436,14 +438,14 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
+const NEU=["mensch","seele","venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
 
 /* Suche: Umlaute egal, dazu Wörter aus dem Alltag */
 const norm=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-const WORT={venedig:"italien rialto brücke gondel kanal",winterschloss:"burg schnee weihnachten berge bayern",touran:"vw volkswagen auto motor werkstatt bauteile",kathedrale:"kirche dom",hagiasophia:"istanbul moschee türkei",manhattan:"new york amerika",ubahn:"metro",bratanblick:"bitcoin streamer",hamam:"türkisches bad",leuchtturm:"meer",betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
+const WORT={mensch:"anatomie krankheit schmerzen gesundheit organe knochen muskeln arzt",seele:"psyche psychologie therapie angst depression stress burnout",venedig:"italien rialto brücke gondel kanal",winterschloss:"burg schnee weihnachten berge bayern",touran:"vw volkswagen auto motor werkstatt bauteile",kathedrale:"kirche dom",hagiasophia:"istanbul moschee türkei",manhattan:"new york amerika",ubahn:"metro",bratanblick:"bitcoin streamer",hamam:"türkisches bad",leuchtturm:"meer",betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
 /* Adresse: eigene Subdomain oder feste Adresse als 5. Angabe */
 const adr=a=>"https://"+(a[4]||a[0]+".kompassapps.de");
 const BILD=new Set(["venedig", "leuchtturm", "winterschloss", "touran", "bahnhof", "hamam", "kathedrale", "bunker", "bibliothek", "kraftwerk", "grabkammer", "burg", "ubahn", "hagiasophia", "manhattan"]);
