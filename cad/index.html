@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Kompass CAD</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<div id="app">
+  <header id="leiste"></header>
+  <nav id="werkzeuge"></nav>
+  <main id="buehne">
+    <div id="ansicht"></div>
+    <div id="willkommen"></div>
+    <div id="achsenHinweis">X rot · Y grün · Z blau &nbsp;|&nbsp; 1 Kästchen = 10 mm</div>
+  </main>
+  <aside id="rechts">
+    <section><h3>Teile</h3><div id="teileListe"></div></section>
+    <section id="werkzeugFeld"></section>
+    <section><h3>Maße</h3><div id="info"></div></section>
+  </aside>
+  <footer><span id="status"></span><span class="rechtsb">Maße in Millimetern · Das Original wird nie überschrieben</span></footer>
+</div>
+<div id="meldungen"></div>
+<div id="warte"><div class="kasten"><div class="rad"></div><div id="warteText">Bitte warten …</div></div></div>
+<script type="module" src="bundle.js"></script>
+</body>
+</html>

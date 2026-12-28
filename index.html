@@ -434,6 +434,7 @@ const APPS=[
   ["kompass-3d","🌋","Kompass 3D","Vulkan, Tsunami, Hurrikan, Tornado, Flugzeug, Rakete und Schwarzes Loch in 3D mit Ton.","naturgewalten.kompassapps.de/3d/"]]},
  {g:"Medien & Kreativ",f:"--red",l:[
   ["foto","📷","Foto-Werkstatt","Fotos bearbeiten, Hintergrund wechseln und Passbilder zum Ausdrucken erstellen."],
+  ["cad","📐","Kompass CAD","3D-Teile öffnen (STL, STEP), messen, ändern und für den 3D-Druck speichern.","start.kompassapps.de/cad/"],
   ["video","🎞️","Video-Schnitt","Videos kürzen und verlängern – im gleichen Format speichern."],
   ["beatstudio","🥁","Beat-Studio","Musik selbst bauen und Lieder mischen – Step-Sequencer, Mischpult und DJ."],
   ["schnitt","✂️","Musik-Schnitt","Lieder kürzen und verlängern – im gleichen Format speichern."],
@@ -442,7 +443,7 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["stmartin","hagiasophia-film","zisterne","iq","mensch","seele","venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
+const NEU=["cad","stmartin","hagiasophia-film","zisterne","iq","mensch","seele","venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
