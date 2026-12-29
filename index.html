@@ -304,6 +304,7 @@ const APPS=[
   ["btc","🟠","BTC-Terminal","Bitcoin live im Terminal – Bildschirm bleibt wach."],
   ["bratanblick","👀","Bratan-Blick","Sechs Bitcoin-Charts mit Ampel – so, wie BitcoinBratan sie liest. Keine Anlageberatung."],
   ["hebel","⚖️","Hebelrechner","Margin, Hebel und Liquidationspreis – für OKX, BingX und Bitunix."],
+  ["zyklus","🌀","Zyklus-Kompass","Wo steht Bitcoin im 4-Jahres-Zyklus? Als Spirale mit 16 Gefühlsphasen und Live-Kurs."],
   ["trading","📒","Trading-Tagebuch","Trades festhalten, Trefferquote sehen, Haltefrist im Blick."],
   ["nachrichten","📰","Meine Nachrichten","Das tägliche Börsen-Briefing."],
   ["morgen","☕","Morgenroutine","Deine Analyse am Morgen."]]},
@@ -350,6 +351,7 @@ const APPS=[
   ["natur","🌿","Natur-Schule","Tierarten, Pflanzen und Bäume mit echten Bildern."],
   ["naturgewalten","🌪️","Naturgewalten-Schule","Gewitter, Tornados, Hurrikane, Vulkane, Erdbeben."],
   ["physik","🧲","Physik-Schule","Physik im Alltag – einfach erklärt."],
+  ["pruefer","🔍","Prüfer-Trainer","CT-Bilder beurteilen üben: i. O. oder n. i. O.? Zehn simulierte Schnittbilder mit Lösung."],
   ["quanten","⚛️","Quanten-Schule","Quantenphysik Schritt für Schritt – mit Erklärbildern."],
   ["reparieren","🛠️","Reparieren statt Wegwerfen","Fehler finden und selbst reparieren: 10 Geräte mit Zeichnungen Schritt für Schritt."],
   ["reparatur","🔧","Reparatur-Schule","Reparieren statt wegwerfen – mit kurzen Erklärvideos."],
@@ -373,6 +375,7 @@ const APPS=[
   ["handy","📱","Handy-Dashboard","Alles Wichtige fürs Handy auf einen Blick."],
   ["kalender","🗓️","Kalender","Termine und Notizbuch."],
   ["navi","🧭","Kompass Navi","Navigation mit Sprachansage für Auto, Fahrrad und zu Fuß."],
+  ["schutz","🛡️","Kompass Schutz","Verdächtige SMS, E-Mail oder WhatsApp einfügen und Betrug erkennen. Bleibt auf deinem Gerät."],
   ["seele","🌅","Kompass Seele","Geführtes Erstgespräch zur seelischen Gesundheit. Anonym, keine Diagnose."],
   ["verkehr","🚧","Kompass Verkehr","Aktuelle Staus, Sperrungen und Baustellen auf deutschen Autobahnen."],
   ["karte","🗺️","Live-Karte","Flugzeuge, Schiffe, Satelliten und Webcams live auf der Karte."],
@@ -416,6 +419,7 @@ const APPS=[
   ["fussball","⚽","Fußball-Live","Ergebnisse, Tabellen, Aufstellungen."],
   ["demo","🌌","Demo-Bühne","3D-Szenen und Naturgewalten."]]},
  {g:"3D-Welten & Rundgänge",f:"--cyan",l:[
+  ["arena","🏟️","Die Arena in München","Vom leeren Feld zum leuchtenden Stadion: Film in 3D mit Sprecher, danach selbst herumgehen."],
   ["bahnhof","🚉","Verlassener Bahnhof","Bahnhofshalle mit alter Dampflok, zugewachsen und still."],
   ["bibliothek","📚","Alte Bibliothek","Bibliothekssaal mit Galerie, Wendeltreppen und Büsten."],
   ["bunker","🚪","Bunker","Alter Bunker mit Stahltüren und Schlafräumen."],
@@ -446,19 +450,19 @@ const APPS=[
   ["klangwerk","🎵","Klangwerk","Dein YouTube-Kanal in Zahlen."],
   ["suno","🎶","Suno-Merkliste","Lieblingslieder von Suno merken, bevor du sie herunterlädst."]]}
 ];
-const NEU=["winterfront","himmelsjaeger","chinesischemauer","cad","stmartin","hagiasophia-film","zisterne","iq","mensch","seele","venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
+const NEU=["arena","schutz","pruefer","zyklus","winterfront","himmelsjaeger","chinesischemauer","cad","stmartin","hagiasophia-film","zisterne","iq","mensch","seele","venedig","winterschloss","touran","bahnhof","bibliothek","bunker","burg","grabkammer","hagiasophia","hamam","kathedrale","kraftwerk","leuchtturm","manhattan","ubahn","kompass-3d","bratanblick","betrug","bewerbung","einbuergerung","ki-fuehrerschein","reparieren","verkehr","mieter","notfallordner","pflege"];
 const ls={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 let favs=ls.get("kompass_favs",[]);
 const ALLE=APPS.flatMap(g=>g.l.map(a=>({a,f:g.f})));
 
 /* Suche: Umlaute egal, dazu Wörter aus dem Alltag */
 const norm=t=>t.toLowerCase().replace(/ä/g,"ae").replace(/ö/g,"oe").replace(/ü/g,"ue").replace(/ß/g,"ss");
-const WORT={winterfront:"strategie taktik runden schnee fabrik salzbergwerk feldzug spiel",himmelsjaeger:"flugzeug fliegen spitfire insel eisberg gletscher berge alpen",chinesischemauer:"china film große mauer peking ming",stmartin:"kirche turm film landshuter hochzeit martinskirche basilika geschichte",zisterne:"istanbul türkei yerebatan medusa säulen wasser",iq:"intelligenz test logik wissen allgemeinwissen quiz fragen denken",mensch:"anatomie krankheit schmerzen gesundheit organe knochen muskeln arzt",seele:"psyche psychologie therapie angst depression stress burnout",venedig:"italien rialto brücke gondel kanal",winterschloss:"burg schnee weihnachten berge bayern",touran:"vw volkswagen auto motor werkstatt bauteile",kathedrale:"kirche dom",hagiasophia:"istanbul moschee türkei","hagiasophia-film":"istanbul moschee kirche türkei geschichte video konstantinopel",manhattan:"new york amerika",ubahn:"metro",bratanblick:"bitcoin streamer",hamam:"türkisches bad",leuchtturm:"meer",betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
+const WORT={arena:"fußball stadion bayern münchen film",schutz:"betrug phishing scam sms whatsapp fake link",pruefer:"ct röntgen gussfehler porosität lunker kernbruch üben",zyklus:"bitcoin btc halving bulle bär spirale",winterfront:"strategie taktik runden schnee fabrik salzbergwerk feldzug spiel",himmelsjaeger:"flugzeug fliegen spitfire insel eisberg gletscher berge alpen",chinesischemauer:"china film große mauer peking ming",stmartin:"kirche turm film landshuter hochzeit martinskirche basilika geschichte",zisterne:"istanbul türkei yerebatan medusa säulen wasser",iq:"intelligenz test logik wissen allgemeinwissen quiz fragen denken",mensch:"anatomie krankheit schmerzen gesundheit organe knochen muskeln arzt",seele:"psyche psychologie therapie angst depression stress burnout",venedig:"italien rialto brücke gondel kanal",winterschloss:"burg schnee weihnachten berge bayern",touran:"vw volkswagen auto motor werkstatt bauteile",kathedrale:"kirche dom",hagiasophia:"istanbul moschee türkei","hagiasophia-film":"istanbul moschee kirche türkei geschichte video konstantinopel",manhattan:"new york amerika",ubahn:"metro",bratanblick:"bitcoin streamer",hamam:"türkisches bad",leuchtturm:"meer",betrug:"enkeltrick whatsapp abzocke",bewerbung:"job lebenslauf ausbildung",mieter:"wohnung miete nebenkosten vermieter",pflege:"pflegegrad oma opa",notfallordner:"vollmacht testament patientenverfügung",verkehr:"stau autobahn baustelle",reparieren:"waschmaschine kaputt",einbuergerung:"pass staatsbürger test",sport:"joggen laufen fahrrad schritte training",tanken:"benzin diesel tankstelle",einkauf:"rewe aldi lidl edeka netto prospekt supermarkt",uhr:"wecker alarm timer",rechner:"taschenrechner prozent",kalender:"termin geburtstag notizen",navi:"route strecke stau maps",wetter:"regen schnee temperatur",arbeitszeit:"stempeln bmw überstunden",auto:"touran werkstatt reifen tüv",energie:"strom wasser zähler heizung",steuer:"finanzamt",behoerden:"brief amt",vertraege:"kündigen abo handyvertrag",arzt:"krank medikamente",erstehilfe:"notfall herz 112",fussball:"bundesliga bayern tabelle",foto:"passbild bearbeiten",fotos:"bilder album",scan:"pdf dokument",office:"word excel brief schreiben",scanner:"krypto coins altcoins",btc:"bitcoin kurs",markt:"aktien gold dax",hebel:"futures liquidation long short",diktat:"mikrofon sprache notiz",vorlesen:"stimme",spiele:"schach karten ludo kinder",film:"netflix serie",ct:"röntgen",guss:"lunker poren",reste:"kochen rezept haltbar",mogel:"shrinkflation packung",lernen:"mathe englisch",hausaufgaben:"schule",uebersetzer:"türkisch englisch",karte:"flugzeuge schiffe blitzer"};
 /* Adresse: eigene Subdomain oder feste Adresse als 5. Angabe */
 /* Kompass IQ lag früher unter /iq/: wer dort schon Fortschritt hat, geht einmal über die alte Adresse, die ihn mitnimmt */
 let iqAlt=false;try{iqAlt=!localStorage.getItem("iq-umgezogen")&&Object.keys(localStorage).some(k=>k.startsWith("kompass-iq-"))}catch(e){}
 const adr=a=>"https://"+(a[0]==="iq"&&iqAlt?"start.kompassapps.de/iq/":a[4]||a[0]+".kompassapps.de");
-const BILD=new Set(["winterfront", "himmelsjaeger", "chinesischemauer", "stmartin", "hagiasophia-film", "zisterne", "venedig", "leuchtturm", "winterschloss", "touran", "bahnhof", "hamam", "kathedrale", "bunker", "bibliothek", "kraftwerk", "grabkammer", "burg", "ubahn", "hagiasophia", "manhattan"]);
+const BILD=new Set(["arena", "winterfront", "himmelsjaeger", "chinesischemauer", "stmartin", "hagiasophia-film", "zisterne", "venedig", "leuchtturm", "winterschloss", "touran", "bahnhof", "hamam", "kathedrale", "bunker", "bibliothek", "kraftwerk", "grabkammer", "burg", "ubahn", "hagiasophia", "manhattan"]);
 function kachel({a,f},breit,extra=""){const [sub,ico,name,besch]=a;const neu=NEU.includes(sub);const fav=favs.includes(sub);
  return `<a class="k ${breit?"breit":""} ${extra} ${BILD.has(sub)?"foto":""}" style="--f:var(${f})${BILD.has(sub)?`;--foto:url(bilder/${sub}.jpg)`:""}" href="${adr(a)}" data-app="${sub}" data-s="${norm(name+" "+besch+" "+sub+" "+(WORT[sub]||""))}">
  <button class="stern ${fav?"an":""}" data-fav="${sub}" aria-label="Favorit">★</button><div class="i">${ico}</div>
